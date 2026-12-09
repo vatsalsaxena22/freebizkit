@@ -13,10 +13,10 @@ import {
 } from '@/components/ui/sheet'
 
 const nav = [
-  { to: '/tools', label: 'Document tools' },
-  { to: '/calculators', label: 'Calculators' },
-  { to: '/templates', label: 'Templates' },
-  { to: '/pricing', label: 'Pricing' },
+  { to: '/tools/', label: 'Document tools' },
+  { to: '/calculators/', label: 'Calculators' },
+  { to: '/templates/', label: 'Templates' },
+  { to: '/pricing/', label: 'Pricing' },
 ] as const
 
 export function SiteHeader() {
@@ -37,11 +37,11 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <Link to="/dashboard" className="ml-3 px-3 text-sm font-medium">
+          <Link to="/dashboard/" className="ml-3 px-3 text-sm font-medium">
             My workspace
           </Link>
           <Button asChild size="sm" className="ml-1">
-            <Link to="/tools/$slug" params={{ slug: 'invoice-generator' }}>
+            <Link to="/tools/$slug/" params={{ slug: 'invoice-generator' }}>
               Create an invoice
             </Link>
           </Button>
@@ -66,13 +66,13 @@ export function SiteHeader() {
                 </SheetClose>
               ))}
               <SheetClose asChild>
-                <Link to="/dashboard" className="rounded-md px-3 py-3 font-medium hover:bg-muted">
+                <Link to="/dashboard/" className="rounded-md px-3 py-3 font-medium hover:bg-muted">
                   My workspace
                 </Link>
               </SheetClose>
               <SheetClose asChild>
                 <Button asChild className="mt-4">
-                  <Link to="/tools/$slug" params={{ slug: 'invoice-generator' }}>
+                  <Link to="/tools/$slug/" params={{ slug: 'invoice-generator' }}>
                     Create an invoice
                   </Link>
                 </Button>

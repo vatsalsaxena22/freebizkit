@@ -2,7 +2,7 @@ import { createFileRoute, notFound } from '@tanstack/react-router'
 import { getGenerator } from '@/generators/registry'
 import { DocumentEditor } from '@/components/document-editor'
 import { Breadcrumbs, HowItWorks, FaqSection, RelatedTools } from '@/components/page-sections'
-import { pageHead, faqJsonLd } from '@/lib/site'
+import { pageHead, faqJsonLd, breadcrumbJsonLd, webAppJsonLd } from '@/lib/site'
 export const Route = createFileRoute('/tools/$slug')({
   loader: ({ params }) => {
     const gen = getGenerator(params.slug)
@@ -18,7 +18,18 @@ export const Route = createFileRoute('/tools/$slug')({
             description: g.seoDescription,
             path: `/tools/${g.slug}`,
           }),
-          scripts: [faqJsonLd(g.faqs)],
+          scripts: [
+            webAppJsonLd({
+              name: g.name,
+              description: g.seoDescription,
+              path: `/tools/${g.slug}`,
+            }),
+            breadcrumbJsonLd([
+              { name: 'Document tools', path: '/tools' },
+              { name: g.name, path: `/tools/${g.slug}` },
+            ]),
+            faqJsonLd(g.faqs),
+          ],
         }
       : {}
   },

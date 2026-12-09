@@ -1,14 +1,23 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { ToolDirectory } from '@/components/tool-directory'
-import { pageHead } from '@/lib/site'
+import { pageHead, breadcrumbJsonLd, itemListJsonLd } from '@/lib/site'
+import { calculators } from '@/calculators/registry'
 export const Route = createFileRoute('/calculators/')({
-  head: () =>
-    pageHead({
-      title: 'Business calculators',
+  head: () => ({
+    ...pageHead({
+      title: 'Free Business Calculators — GST, Margin, Markup & ROI',
       description:
         'Taxes, pricing and profitability, without the spreadsheet. Free calculators with clear formulas and instant results.',
       path: '/calculators',
     }),
+    scripts: [
+      breadcrumbJsonLd([{ name: 'Calculators', path: '/calculators' }]),
+      itemListJsonLd(
+        'Calculators',
+        calculators.map((c) => ({ name: c.name, path: `/calculators/${c.slug}` })),
+      ),
+    ],
+  }),
   component: Page,
 })
 function Page() {

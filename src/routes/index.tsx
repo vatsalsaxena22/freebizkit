@@ -9,7 +9,6 @@ import {
   Sparkles,
   FileText,
   Calculator,
-  CheckCheck,
 } from 'lucide-react'
 import { ToolDirectory } from '@/components/tool-directory'
 import { Button } from '@/components/ui/button'
@@ -67,7 +66,7 @@ function Home() {
                 </a>
               </Button>
               <Button asChild size="lg" variant="outline" className="bg-card">
-                <Link to="/tools/$slug" params={{ slug: 'invoice-generator' }}>
+                <Link to="/tools/$slug/" params={{ slug: 'invoice-generator' }}>
                   Create an invoice <ArrowUpRight size={16} />
                 </Link>
               </Button>
@@ -156,7 +155,7 @@ function Home() {
                 <span>Made with FreeBizKit ↗</span>
               </div>
             </div>
-            
+
             <div className="floating-note note-two">
               <Download size={17} className="text-primary" />
               <span>Ready. Set. PDF.</span>
@@ -203,7 +202,7 @@ function Home() {
               Built for the freelancers, the one-person teams, and the businesses making it happen.
             </p>
             <Link
-              to="/about"
+              to="/about/"
               className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary"
             >
               A little about us <ArrowRight size={15} />
@@ -258,7 +257,7 @@ function Home() {
           </div>
         </div>
         <Button asChild variant="outline">
-          <Link to="/contact">
+          <Link to="/contact/">
             Suggest a tool <ArrowUpRight size={16} />
           </Link>
         </Button>

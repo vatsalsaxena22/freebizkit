@@ -4,4 +4,6 @@ Disallow: /dashboard
 Disallow: /login
 Disallow: /api/
 Disallow: /__forms.html
+Disallow: /offline.html
+
 Sitemap: https://freebizkit.netlify.app/sitemap.xml

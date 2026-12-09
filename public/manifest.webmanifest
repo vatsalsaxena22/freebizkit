@@ -1,0 +1,63 @@
+{
+  "id": "/",
+  "name": "FreeBizKit — Free business tools",
+  "short_name": "FreeBizKit",
+  "description": "Free invoice, quotation and receipt generators plus GST, margin, markup, discount, freelance rate and ROI calculators. Works in your browser, even offline.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#FAF7EF",
+  "theme_color": "#27845F",
+  "categories": ["business", "finance", "productivity", "utilities"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    {
+      "src": "/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Invoice generator",
+      "short_name": "Invoice",
+      "description": "Create a free printable invoice",
+      "url": "/tools/invoice-generator?source=pwa-shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Quotation generator",
+      "short_name": "Quotation",
+      "description": "Create a free quotation",
+      "url": "/tools/quotation-generator?source=pwa-shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "GST calculator",
+      "short_name": "GST",
+      "description": "Add or remove GST instantly",
+      "url": "/calculators/gst-calculator?source=pwa-shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "All calculators",
+      "short_name": "Calculators",
+      "url": "/calculators?source=pwa-shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

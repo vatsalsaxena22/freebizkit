@@ -14,7 +14,7 @@ export function ToolCard({
 }) {
   return (
     <Link
-      to={category === 'tools' ? '/tools/$slug' : '/calculators/$slug'}
+      to={category === 'tools' ? '/tools/$slug/' : '/calculators/$slug/'}
       params={{ slug: tool.slug }}
       className="tool-card group"
     >

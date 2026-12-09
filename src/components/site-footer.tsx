@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { Logo } from '@/components/logo'
+import { InstallAppButton } from '@/components/pwa'
 import { calculators } from '@/calculators/registry'
 import { generators } from '@/generators/registry'
 
@@ -13,6 +14,7 @@ export function SiteFooter() {
             Practical, free business tools that run in your browser. No sign-up needed. Create and
             calculate in your browser, with optional cloud saving.
           </p>
+          <InstallAppButton />
         </div>
         <div>
           <h2 className="mb-3 text-sm font-semibold">Document tools</h2>
@@ -20,7 +22,7 @@ export function SiteFooter() {
             {generators.map((g) => (
               <li key={g.slug}>
                 <Link
-                  to="/tools/$slug"
+                  to="/tools/$slug/"
                   params={{ slug: g.slug }}
                   className="text-muted-foreground hover:text-foreground"
                 >
@@ -36,7 +38,7 @@ export function SiteFooter() {
             {calculators.map((c) => (
               <li key={c.slug}>
                 <Link
-                  to="/calculators/$slug"
+                  to="/calculators/$slug/"
                   params={{ slug: c.slug }}
                   className="text-muted-foreground hover:text-foreground"
                 >
@@ -54,11 +56,11 @@ export function SiteFooter() {
         >
           {(
             [
-              { to: '/about', label: 'About' },
-              { to: '/pricing', label: 'Pricing' },
-              { to: '/contact', label: 'Contact & feedback' },
-              { to: '/privacy', label: 'Privacy' },
-              { to: '/terms', label: 'Terms' },
+              { to: '/about/', label: 'About' },
+              { to: '/pricing/', label: 'Pricing' },
+              { to: '/contact/', label: 'Contact & feedback' },
+              { to: '/privacy/', label: 'Privacy' },
+              { to: '/terms/', label: 'Terms' },
             ] as const
           ).map((item) => (
             <Link key={item.to} to={item.to} className="hover:text-primary">

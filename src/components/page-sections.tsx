@@ -27,7 +27,7 @@ export function Breadcrumbs({
         <li aria-hidden>/</li>
         <li>
           <Link
-            to={section === 'tools' ? '/tools' : '/calculators'}
+            to={section === 'tools' ? '/tools/' : '/calculators/'}
             className="hover:text-foreground"
           >
             {section === 'tools' ? 'Document tools' : 'Calculators'}
@@ -100,7 +100,7 @@ export function RelatedTools({
         {gens.map((g) => (
           <li key={g.slug}>
             <Link
-              to="/tools/$slug"
+              to="/tools/$slug/"
               params={{ slug: g.slug }}
               className="group flex h-full items-start gap-3 rounded-lg border bg-card p-4 transition-colors hover:border-primary motion-reduce:transition-none"
             >
@@ -121,7 +121,7 @@ export function RelatedTools({
         {calcs.map((c) => (
           <li key={c.slug}>
             <Link
-              to="/calculators/$slug"
+              to="/calculators/$slug/"
               params={{ slug: c.slug }}
               className="group flex h-full items-start gap-3 rounded-lg border bg-card p-4 transition-colors hover:border-primary motion-reduce:transition-none"
             >

@@ -4,12 +4,12 @@ import { useEffect } from 'react'
 export function AuthCallback() {
   useEffect(() => {
     if (
-      window.location.pathname !== '/login' &&
+      !/^\/login\/?$/.test(window.location.pathname) &&
       /(?:confirmation_token|recovery_token|invite_token|access_token|email_change_token)=/.test(
         window.location.hash,
       )
     ) {
-      window.location.replace(`/login${window.location.hash}`)
+      window.location.replace(`/login/${window.location.hash}`)
     }
   }, [])
   return null

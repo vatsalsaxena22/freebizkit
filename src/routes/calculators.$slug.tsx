@@ -2,7 +2,7 @@ import { createFileRoute, notFound } from '@tanstack/react-router'
 import { getCalculator } from '@/calculators/registry'
 import { CalculatorView } from '@/components/calculator-view'
 import { Breadcrumbs, HowItWorks, FaqSection, RelatedTools } from '@/components/page-sections'
-import { pageHead, faqJsonLd } from '@/lib/site'
+import { pageHead, faqJsonLd, breadcrumbJsonLd, webAppJsonLd } from '@/lib/site'
 export const Route = createFileRoute('/calculators/$slug')({
   loader: ({ params }) => {
     const calc = getCalculator(params.slug)
@@ -18,7 +18,19 @@ export const Route = createFileRoute('/calculators/$slug')({
             description: c.seoDescription,
             path: `/calculators/${c.slug}`,
           }),
-          scripts: [faqJsonLd(c.faqs)],
+          scripts: [
+            webAppJsonLd({
+              name: c.name,
+              description: c.seoDescription,
+              path: `/calculators/${c.slug}`,
+              category: 'FinanceApplication',
+            }),
+            breadcrumbJsonLd([
+              { name: 'Calculators', path: '/calculators' },
+              { name: c.name, path: `/calculators/${c.slug}` },
+            ]),
+            faqJsonLd(c.faqs),
+          ],
         }
       : {}
   },

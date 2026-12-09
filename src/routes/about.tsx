@@ -44,7 +44,7 @@ function Page() {
             basic generation, calculation and export remain free.
           </p>
         </section>
-        <Link to="/tools" className="inline-flex items-center gap-2 font-semibold text-primary">
+        <Link to="/tools/" className="inline-flex items-center gap-2 font-semibold text-primary">
           Find your first tool <ArrowRight size={17} />
         </Link>
       </div>
