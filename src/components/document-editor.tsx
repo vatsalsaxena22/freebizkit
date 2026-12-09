@@ -492,6 +492,7 @@ export function DocumentEditor({ gen }: { gen: GeneratorDef }) {
               <Input
                 id="tax-rate"
                 inputMode="decimal"
+                placeholder="0"
                 className="tabular"
                 value={doc.taxRate}
                 onChange={(e) => update('taxRate', e.target.value)}
@@ -515,6 +516,7 @@ export function DocumentEditor({ gen }: { gen: GeneratorDef }) {
               <Input
                 id="discount-value"
                 inputMode="decimal"
+                placeholder="0"
                 className="tabular"
                 value={doc.discountValue}
                 onChange={(e) => update('discountValue', e.target.value)}

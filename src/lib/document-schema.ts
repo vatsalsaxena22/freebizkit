@@ -7,6 +7,13 @@ const number = z
     (v) => v.trim() !== '' && Number.isFinite(Number(v)) && Number(v) >= 0 && Number(v) <= 1000000,
     'Use a valid non-negative number',
   )
+// Tax and discount are optional: an empty field means 0, so clearing the preset
+// value never triggers a validation error.
+const optionalNumber = z
+  .string()
+  .max(30)
+  .transform((v) => (v.trim() === '' ? '0' : v))
+  .pipe(number)
 const date = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/)
@@ -47,9 +54,9 @@ export const documentSchema = z
       .min(1)
       .max(100),
     taxLabel: z.string().max(100),
-    taxRate: number.refine((v) => Number(v) <= 100, 'Tax must be 0–100%'),
+    taxRate: optionalNumber.refine((v) => Number(v) <= 100, 'Tax must be 0–100%'),
     discountType: z.enum(['percent', 'flat']),
-    discountValue: number,
+    discountValue: optionalNumber,
     paymentMethod: text,
     notes: text,
     terms: text,
