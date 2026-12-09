@@ -10,6 +10,9 @@ export const getRouter = () => {
     routeTree,
     defaultErrorComponent: RouteErrorPage,
     scrollRestoration: true,
+    // Netlify serves prerendered pages at /path/ (folder index), so links use the same form
+    // and crawlers never hit a redirect.
+    trailingSlash: 'always',
     defaultPreloadStaleTime: 0,
   })
 

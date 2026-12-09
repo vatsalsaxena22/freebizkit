@@ -16,22 +16,14 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { pageHead } from '@/lib/site'
 export const Route = createFileRoute('/login')({
-  head: () => ({
-    ...pageHead({
+  head: () =>
+    pageHead({
       title: 'Sign in to your workspace',
       description:
         'Save your business profile and editable documents with a free FreeBizKit account.',
       path: '/login',
+      noindex: true,
     }),
-    meta: [
-      ...pageHead({
-        title: 'Sign in',
-        description: 'Your FreeBizKit workspace.',
-        path: '/login',
-      }).meta,
-      { name: 'robots', content: 'noindex' },
-    ],
-  }),
   component: Page,
 })
 function Page() {
@@ -55,7 +47,7 @@ function Page() {
           setMode('invite')
           return
         }
-        if (await getUser()) window.location.href = '/dashboard'
+        if (await getUser()) window.location.href = '/dashboard/'
       } catch {
         if (active) setError('This account link is invalid or has expired. Request a new link.')
       }
@@ -95,19 +87,19 @@ function Page() {
                 setMessage('If an account exists, you’ll receive a password reset link.')
               } else if (mode === 'reset') {
                 await updateUser({ password })
-                window.location.href = '/dashboard'
+                window.location.href = '/dashboard/'
               } else if (mode === 'invite') {
                 await acceptInvite(token, password)
-                window.location.href = '/dashboard'
+                window.location.href = '/dashboard/'
               } else if (mode === 'signup') {
                 const user = await signup(email, password, {
                   full_name: String(data.get('name')),
                 })
-                if (user.confirmedAt) window.location.href = '/dashboard'
+                if (user.confirmedAt) window.location.href = '/dashboard/'
                 else setMessage('Check your email to confirm your account, then sign in.')
               } else {
                 await login(email, password)
-                window.location.href = '/dashboard'
+                window.location.href = '/dashboard/'
               }
             } catch (err) {
               setError(err instanceof Error ? err.message : 'Unable to continue. Please try again.')
@@ -208,11 +200,11 @@ function Page() {
           </div>
           <p className="text-xs leading-5 text-muted-foreground">
             By continuing, you agree to our{' '}
-            <Link to="/terms" className="underline">
+            <Link to="/terms/" className="underline">
               Terms
             </Link>{' '}
             and{' '}
-            <Link to="/privacy" className="underline">
+            <Link to="/privacy/" className="underline">
               Privacy Policy
             </Link>
             .
@@ -226,7 +218,7 @@ function Page() {
             payment details required.
           </p>
           <Link
-            to="/tools"
+            to="/tools/"
             className="inline-flex items-center gap-2 text-sm font-semibold text-primary"
           >
             Just here for the tools? <ArrowRight size={16} />

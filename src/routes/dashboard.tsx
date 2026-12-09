@@ -22,14 +22,13 @@ import { pageHead } from '@/lib/site'
 import { CURRENCIES, formatMoney } from '@/lib/format'
 import type { Party } from '@/generators/document'
 export const Route = createFileRoute('/dashboard')({
-  head: () => ({
-    ...pageHead({
+  head: () =>
+    pageHead({
       title: 'My workspace',
       description: 'Your saved business documents and profile.',
       path: '/dashboard',
+      noindex: true,
     }),
-    meta: [{ title: 'My workspace | FreeBizKit' }, { name: 'robots', content: 'noindex' }],
-  }),
   component: Page,
 })
 type Saved = {
@@ -103,12 +102,12 @@ function Page() {
           </p>
           <div className="mt-6 flex gap-3">
             <Button asChild>
-              <Link to="/login">
+              <Link to="/login/">
                 Sign in / Create account <ArrowUpRight />
               </Link>
             </Button>
             <Button asChild variant="outline">
-              <Link to="/tools">Browse tools</Link>
+              <Link to="/tools/">Browse tools</Link>
             </Button>
           </div>
         </div>
@@ -118,7 +117,7 @@ function Page() {
             <p className="text-sm text-muted-foreground">{user.email}</p>
             <div className="flex gap-2">
               <Button asChild>
-                <Link to="/tools/$slug" params={{ slug: 'invoice-generator' }}>
+                <Link to="/tools/$slug/" params={{ slug: 'invoice-generator' }}>
                   <Plus />
                   New invoice
                 </Link>
@@ -170,7 +169,7 @@ function Page() {
                     Create an invoice, quote or receipt, then choose Save to workspace.
                   </p>
                   <Button asChild variant="outline" className="mt-5">
-                    <Link to="/tools">
+                    <Link to="/tools/">
                       Create a document <ArrowUpRight />
                     </Link>
                   </Button>
@@ -313,7 +312,7 @@ function Page() {
           </section>
           <p className="mt-4 text-xs text-muted-foreground">
             To close your account,{' '}
-            <Link to="/contact" className="underline">
+            <Link to="/contact/" className="underline">
               request account deletion
             </Link>{' '}
             using your account email.

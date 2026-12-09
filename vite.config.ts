@@ -36,7 +36,9 @@ const config = defineConfig({
         ...['gst', 'profit-margin', 'markup', 'discount', 'freelance-rate', 'roi'].map(
           (s) => `/calculators/${s}-calculator`,
         ),
-      ].map((path) => ({ path, prerender: { enabled: true } })),
+      ]
+        .map((path) => (path.endsWith('/') ? path : `${path}/`))
+        .map((path) => ({ path, prerender: { enabled: true } })),
     }),
     viteReact(),
   ],

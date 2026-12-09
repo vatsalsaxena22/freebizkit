@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#27845F" />
+    <title>You're offline | FreeBizKit</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #faf7ef;
+        color: #1f2937;
+        font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+      }
+      main {
+        max-width: 32rem;
+        padding: 2rem 1.25rem;
+        text-align: center;
+      }
+      img {
+        width: 64px;
+        height: 64px;
+      }
+      h1 {
+        font-size: 1.75rem;
+        margin: 1.25rem 0 0.5rem;
+        letter-spacing: -0.02em;
+      }
+      p {
+        color: #4b5563;
+        line-height: 1.6;
+        margin: 0 0 1.5rem;
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: center;
+      }
+      a,
+      button {
+        font: inherit;
+        font-weight: 600;
+        font-size: 0.95rem;
+        border-radius: 0.5rem;
+        padding: 0.6rem 1rem;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      button {
+        background: #27845f;
+        color: #fff;
+        border: 0;
+      }
+      a {
+        border: 1px solid #d6d3c4;
+        color: #1f2937;
+        background: #fff;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #27845f66;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/favicon.svg" alt="" />
+      <h1>You're offline</h1>
+      <p>
+        This page hasn't been saved for offline use yet. The tools you've opened before still work
+        without a connection — try one of these, or retry once you're back online.
+      </p>
+      <div class="links">
+        <button type="button" onclick="location.reload()">Try again</button>
+        <a href="/tools/invoice-generator">Invoice generator</a>
+        <a href="/calculators">Calculators</a>
+        <a href="/">Home</a>
+      </div>
+    </main>
+  </body>
+</html>

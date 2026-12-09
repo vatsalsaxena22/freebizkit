@@ -46,7 +46,7 @@ function Page() {
             ))}
           </ul>
           <Button asChild className="w-full">
-            <Link to="/tools">
+            <Link to="/tools/">
               Start creating <ArrowRight />
             </Link>
           </Button>
@@ -63,7 +63,7 @@ function Page() {
             choice.
           </p>
           <Button asChild variant="outline" className="mt-8">
-            <Link to="/contact">
+            <Link to="/contact/">
               Tell us what you need <ArrowRight />
             </Link>
           </Button>
