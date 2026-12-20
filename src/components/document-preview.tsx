@@ -43,7 +43,7 @@ export function DocumentPreview({ doc, logo }: { doc: DocumentData; logo: string
         <header className="flex items-start justify-between gap-6">
           <div className="min-w-0 space-y-1">
             {logo ? (
-              <img src={logo} alt="" className="mb-2 max-h-14 max-w-[160px] object-contain" />
+              <img src={logo} alt="" className="mb-2 max-h-14 max-w-40 object-contain" />
             ) : null}
             <p className="text-[1.25em] font-semibold text-neutral-900">
               {doc.from.name || 'Your business'}
@@ -173,7 +173,7 @@ export function DocumentPreview({ doc, logo }: { doc: DocumentData; logo: string
 
         {doc.kind === 'receipt' && (
           <div
-            className="pointer-events-none absolute top-[38%] right-[8%] rotate-[-12deg] rounded-md border-[3px] px-4 py-1 text-[2em] font-black tracking-widest opacity-25"
+            className="pointer-events-none absolute top-[38%] right-[8%] -rotate-12 rounded-md border-[3px] px-4 py-1 text-[2em] font-black tracking-widest opacity-25"
             style={{ borderColor: 'var(--doc-accent)', color: 'var(--doc-accent)' }}
             aria-hidden
           >
