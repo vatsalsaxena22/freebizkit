@@ -34,7 +34,7 @@ export function DocumentPreview({ doc, logo }: { doc: DocumentData; logo: string
 
   return (
     <article
-      className="print-area relative mx-auto flex aspect-[1/1.414] w-full flex-col rounded-sm bg-white text-[11px] leading-relaxed text-neutral-800 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_12px_40px_-12px_rgba(30,40,60,0.25)] print:aspect-auto print:text-[12px] sm:text-[12px]"
+      className="print-area relative mx-auto flex aspect-[1/1.414] w-full flex-col rounded-sm bg-white text-[12px] leading-relaxed text-neutral-800 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_12px_40px_-12px_rgba(30,40,60,0.25)]"
       style={{ ['--doc-accent' as string]: doc.accent }}
       aria-label={`${titles[doc.kind]} preview`}
     >

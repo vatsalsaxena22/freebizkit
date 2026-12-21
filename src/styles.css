@@ -131,7 +131,7 @@ code {
 @media print {
   @page {
     size: A4;
-    margin: 12mm;
+    margin: 0;
   }
   body * {
     visibility: hidden;
@@ -148,6 +148,8 @@ code {
     border: none !important;
     margin: 0 !important;
     padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   body {
     background: white !important;
@@ -361,9 +363,7 @@ code {
 
 @media print {
   .print-area {
-    position: static !important;
     overflow: visible !important;
-    aspect-ratio: auto !important;
   }
   .print-area table {
     table-layout: fixed;

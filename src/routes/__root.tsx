@@ -58,6 +58,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag("js", new Date()); var gtmScript = document.createElement("script"); gtmScript.async = true; gtmScript.src = "https://www.googletagmanager.com/gtm.js?id=GTM-PFDT3Q83"; document.head.appendChild(gtmScript);',
+          }}
+        />
       </head>
       <body>
         <TooltipProvider>
